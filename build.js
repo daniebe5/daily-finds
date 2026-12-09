@@ -52,6 +52,7 @@ function page(lang) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="t-OW8CgjHfRS8SG-3ATqqoZ1t-caA4lsUxHTxWxlEAQ">
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.sub)}">
 <link rel="canonical" href="${urlFor(lang)}">
