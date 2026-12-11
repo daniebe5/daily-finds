@@ -1,5 +1,149 @@
 [
   {
+    "id": "ddpai-z50-pro-dashcam",
+    "link": "https://s.click.aliexpress.com/e/_c3Rd0zpr",
+    "img": "https://ae-pic-a1.aliexpress-media.com/kf/S323da3123dba4c1187d6cf1e74448495W.png",
+    "cat": "car",
+    "rating": "4.8",
+    "sold": "2,000+",
+    "price_ils": "250.65",
+    "coupon": "",
+    "t": {
+      "en": [
+        "DDPAI Z50 Pro 4K dash cam + 1080P rear camera",
+        "HDR, night vision, Wi-Fi 6, GPS, ADAS and 24h parking monitor."
+      ],
+      "he": [
+        "מצלמת דרך DDPAI Z50 Pro‏ 4K + מצלמה אחורית 1080P",
+        "HDR, ראיית לילה, Wi-Fi 6, GPS, ADAS וניטור חניה 24 שעות."
+      ],
+      "pt": [
+        "Dashcam DDPAI Z50 Pro 4K + câmera traseira 1080P",
+        "HDR, visão noturna, Wi-Fi 6, GPS, ADAS e monitor de estacionamento 24h."
+      ],
+      "es": [
+        "Cámara de coche DDPAI Z50 Pro 4K + trasera 1080P",
+        "HDR, visión nocturna, Wi-Fi 6, GPS, ADAS y vigilancia de aparcamiento 24h."
+      ],
+      "pl": [
+        "Wideorejestrator DDPAI Z50 Pro 4K + tylna kamera 1080P",
+        "HDR, noktowizja, Wi-Fi 6, GPS, ADAS i monitoring parkingowy 24h."
+      ],
+      "fr": [
+        "Dashcam DDPAI Z50 Pro 4K + caméra arrière 1080P",
+        "HDR, vision nocturne, Wi-Fi 6, GPS, ADAS et surveillance parking 24h."
+      ]
+    }
+  },
+  {
+    "id": "essager-20000mah-65w",
+    "link": "https://s.click.aliexpress.com/e/_c3Lqa2Bn",
+    "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sb50b6095548f402eb46f5ec2266d91e62.jpg",
+    "cat": "tech",
+    "rating": "4.9",
+    "sold": "5,000+",
+    "price_ils": "98.38",
+    "coupon": "",
+    "t": {
+      "en": [
+        "Essager 20000mAh power bank, PD 65W",
+        "Fast-charges phones, tablets and even laptops/MacBook."
+      ],
+      "he": [
+        "סוללה ניידת Essager‏ 20000mAh‏ PD 65W",
+        "טעינה מהירה לטלפון, טאבלט ואפילו למחשב נייד/MacBook."
+      ],
+      "pt": [
+        "Power bank Essager 20000mAh PD 65W",
+        "Carga rápida para celular, tablet e até notebook/MacBook."
+      ],
+      "es": [
+        "Batería externa Essager 20000mAh PD 65W",
+        "Carga rápida para móvil, tablet e incluso portátil/MacBook."
+      ],
+      "pl": [
+        "Powerbank Essager 20000mAh PD 65W",
+        "Szybkie ładowanie telefonu, tabletu, a nawet laptopa/MacBooka."
+      ],
+      "fr": [
+        "Batterie externe Essager 20000mAh PD 65W",
+        "Charge rapide pour téléphone, tablette et même ordinateur portable/MacBook."
+      ]
+    }
+  },
+  {
+    "id": "mijia-garment-steamer-2",
+    "link": "https://s.click.aliexpress.com/e/_c3eusv5R",
+    "img": "https://ae-pic-a1.aliexpress-media.com/kf/Se6c5d9fd0ad14e888a47ffc6209e7135a.jpg",
+    "cat": "home",
+    "rating": "4.8",
+    "sold": "3,000+",
+    "price_ils": "129.99",
+    "coupon": "",
+    "t": {
+      "en": [
+        "MIJIA handheld garment steamer 2",
+        "Foldable, portable steam iron – flat ironing and mite removal."
+      ],
+      "he": [
+        "מגהץ קיטור ידני MIJIA 2",
+        "מתקפל ונייד – גיהוץ שטוח והסרת קרדית."
+      ],
+      "pt": [
+        "Vaporizador de roupas portátil MIJIA 2",
+        "Dobrável e portátil – passa a ferro e remove ácaros."
+      ],
+      "es": [
+        "Plancha de vapor de mano MIJIA 2",
+        "Plegable y portátil – plancha en plano y elimina ácaros."
+      ],
+      "pl": [
+        "Ręczna parownica do ubrań MIJIA 2",
+        "Składana i przenośna – prasowanie na płasko i usuwanie roztoczy."
+      ],
+      "fr": [
+        "Défroisseur vapeur à main MIJIA 2",
+        "Pliable et portable – repassage à plat et anti-acariens."
+      ]
+    }
+  },
+  {
+    "id": "qoovi-60000mah",
+    "link": "https://s.click.aliexpress.com/e/_c4TzoYRX",
+    "img": "https://ae-pic-a1.aliexpress-media.com/kf/S1b29c987b7b44ef7a7eb059759774377o.jpg",
+    "cat": "tech",
+    "rating": "4.8",
+    "sold": "3,000+",
+    "price_ils": "184.99",
+    "coupon": "",
+    "t": {
+      "en": [
+        "QOOVI 60000mAh power bank, 22.5W PD/QC 3.0",
+        "Huge capacity for trips, camping and power cuts."
+      ],
+      "he": [
+        "סוללה ניידת QOOVI‏ 60000mAh‏ 22.5W",
+        "קיבולת ענקית לטיולים, קמפינג והפסקות חשמל."
+      ],
+      "pt": [
+        "Power bank QOOVI 60000mAh 22,5W PD/QC 3.0",
+        "Capacidade enorme para viagens, camping e quedas de energia."
+      ],
+      "es": [
+        "Batería externa QOOVI 60000mAh 22,5W PD/QC 3.0",
+        "Capacidad enorme para viajes, camping y cortes de luz."
+      ],
+      "pl": [
+        "Powerbank QOOVI 60000mAh 22,5W PD/QC 3.0",
+        "Ogromna pojemność na podróże, kemping i przerwy w prądzie."
+      ],
+      "fr": [
+        "Batterie externe QOOVI 60000mAh 22,5W PD/QC 3.0",
+        "Énorme capacité pour voyages, camping et coupures de courant."
+      ]
+    }
+  },
+  {
     "id": "vb603-baby-monitor",
     "link": "https://s.click.aliexpress.com/e/_c2JUQ8Iz",
     "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sa688591905bd4605b02e6e950e1b7b99k.jpg",
