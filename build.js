@@ -8,6 +8,21 @@ const ROOT = __dirname;
 const OUT = path.join(ROOT, 'docs');
 const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'products.json'), 'utf8'));
 const today = new Date().toISOString().slice(0, 10);
+const articlesFile = path.join(ROOT, 'data', 'articles.json');
+const articles = fs.existsSync(articlesFile) ? JSON.parse(fs.readFileSync(articlesFile, 'utf8')) : [];
+const byId = Object.fromEntries(products.map(p => [p.id, p]));
+for (const a of articles) for (const id of a.products) {
+  if (!byId[id]) throw new Error(`Article "${a.slug}" uses product "${id}" which is missing from products.json – keep it or edit the article.`);
+}
+const G = {
+  en: { guides: 'Buying guides', picks: 'Our picks', howto: 'How to choose', read: 'Read the guide', home: 'All deals', why: 'Why it made the list', method: 'How we pick: products are chosen from AliExpress listings by buyer rating, number of orders and value for money. We have not lab-tested them – always read recent reviews before buying.' },
+  he: { guides: 'מדריכי קנייה', picks: 'הבחירות שלנו', howto: 'איך לבחור', read: 'למדריך המלא', home: 'כל הדילים', why: 'למה הוא ברשימה', method: 'איך אנחנו בוחרים: המוצרים נבחרים מתוך אלי אקספרס לפי דירוג קונים, מספר הזמנות ותמורה למחיר. לא בדקנו אותם במעבדה – תמיד כדאי לקרוא ביקורות עדכניות לפני קנייה.' },
+  pt: { guides: 'Guias de compra', picks: 'Nossas escolhas', howto: 'Como escolher', read: 'Ler o guia', home: 'Todas as ofertas', why: 'Por que está na lista', method: 'Como escolhemos: os produtos são selecionados no AliExpress pela nota dos compradores, número de pedidos e custo-benefício. Não testamos em laboratório – leia avaliações recentes antes de comprar.' },
+  es: { guides: 'Guías de compra', picks: 'Nuestra selección', howto: 'Cómo elegir', read: 'Leer la guía', home: 'Todas las ofertas', why: 'Por qué está en la lista', method: 'Cómo elegimos: los productos se seleccionan en AliExpress por valoración de compradores, número de pedidos y relación calidad-precio. No los hemos probado en laboratorio – lee reseñas recientes antes de comprar.' },
+  pl: { guides: 'Poradniki zakupowe', picks: 'Nasz wybór', howto: 'Jak wybrać', read: 'Czytaj poradnik', home: 'Wszystkie okazje', why: 'Dlaczego jest na liście', method: 'Jak wybieramy: produkty wybieramy z AliExpress według ocen kupujących, liczby zamówień i stosunku ceny do jakości. Nie testowaliśmy ich laboratoryjnie – przed zakupem przeczytaj najnowsze opinie.' },
+  fr: { guides: "Guides d'achat", picks: 'Notre sélection', howto: 'Comment choisir', read: 'Lire le guide', home: 'Tous les bons plans', why: 'Pourquoi il est dans la liste', method: "Notre méthode : les produits sont choisis sur AliExpress selon la note des acheteurs, le nombre de commandes et le rapport qualité-prix. Nous ne les avons pas testés en labo – lisez les avis récents avant d'acheter." }
+};
+const guideUrl = (lang, slug) => urlFor(lang) + 'guides/' + slug + '/';
 
 const L = {
   en: { dir: 'ltr', name: 'English', title: 'Daily Finds – the best AliExpress deals today', h1: 'Today\'s best AliExpress finds', sub: 'Hand-picked gadgets, home and car deals with real ratings and working coupon codes. Updated daily.', cta: 'See today\'s price', coupon: 'Coupon', until: 'until', sold: 'sold', disc: 'Disclosure: links on this site are affiliate links. If you buy through them I may earn a small commission at no extra cost to you. Prices and coupons change often – always check the final price on AliExpress.', indep: 'Independent deals site – not operated by or affiliated with AliExpress or Alibaba.', updated: 'Updated', cats: { tech: 'Tech', home: 'Home', car: 'Car', business: 'Small business' } },
@@ -75,12 +90,82 @@ ${alt}
   <h1>${esc(t.h1)}</h1>
   <p class="sub">${esc(t.sub)}</p>
   <p class="disc">${esc(t.disc)}</p>
+${articles.length ? `  <section class="guides">
+    <h2>${esc(G[lang].guides)}</h2>
+    <ul>
+${articles.map(a => `      <li><a href="${guideUrl(lang, a.slug)}">${esc(a.t[lang].title)}</a><span>${esc(a.t[lang].desc)}</span></li>`).join('\n')}
+    </ul>
+  </section>` : ''}
   <section class="grid">
 ${products.map(p => card(p, lang)).join('\n')}
   </section>
 </main>
 <footer class="wrap">
   <p>${esc(t.updated)}: ${today}</p>
+  <p>${esc(t.indep)}</p>
+</footer>
+</body>
+</html>
+`;
+}
+
+function guidePage(a, lang) {
+  const t = L[lang], g = G[lang], c = a.t[lang];
+  const depth = lang === 'en' ? '../../' : '../../../';
+  const alt = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${guideUrl(l, a.slug)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${guideUrl('en', a.slug)}">`;
+  const nav = LANGS.map(l => l === lang ? `<strong>${L[l].name}</strong>` : `<a href="${guideUrl(l, a.slug)}" hreflang="${l}">${L[l].name}</a>`).join(' · ');
+  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: c.title, description: c.desc, datePublished: a.date, dateModified: a.updated || a.date, inLanguage: lang, image: byId[a.products[0]].img, mainEntityOfPage: guideUrl(lang, a.slug), author: { '@type': 'Organization', name: 'Daily Finds' } };
+  const picks = a.products.map((id, i) => {
+    const p = byId[id];
+    return `<section class="pick">
+  <h3>${i + 1}. ${esc(p.t[lang][0])}</h3>
+  <div class="pickrow">
+${card(p, lang)}
+    <div class="why"><h4>${esc(g.why)}</h4><p>${esc(c.why[id])}</p></div>
+  </div>
+</section>`;
+  }).join('\n');
+  return `<!DOCTYPE html>
+<html lang="${lang}" dir="${t.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="t-OW8CgjHfRS8SG-3ATqqoZ1t-caA4lsUxHTxWxlEAQ">
+<title>${esc(c.title)} | Daily Finds</title>
+<meta name="description" content="${esc(c.desc)}">
+<link rel="canonical" href="${guideUrl(lang, a.slug)}">
+${alt}
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(c.title)}">
+<meta property="og:description" content="${esc(c.desc)}">
+<meta property="og:image" content="${byId[a.products[0]].img}">
+<meta property="og:url" content="${guideUrl(lang, a.slug)}">
+<link rel="stylesheet" href="${depth}style.css">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="${urlFor(lang)}">Daily Finds</a>
+    <nav>${nav}</nav>
+  </div>
+</header>
+<main class="wrap article">
+  <p class="crumb"><a href="${urlFor(lang)}">${esc(g.home)}</a> › ${esc(g.guides)}</p>
+  <h1>${esc(c.title)}</h1>
+  <p class="sub">${esc(c.intro)}</p>
+  <p class="disc">${esc(t.disc)}</p>
+  <h2>${esc(g.howto)}</h2>
+  <ul class="tips">
+${c.tips.map(x => `    <li>${esc(x)}</li>`).join('\n')}
+  </ul>
+  <h2>${esc(g.picks)}</h2>
+${picks}
+  <p class="outro">${esc(c.outro)}</p>
+  <p class="method">${esc(g.method)}</p>
+</main>
+<footer class="wrap">
+  <p>${esc(t.updated)}: ${a.updated || a.date}</p>
   <p>${esc(t.indep)}</p>
 </footer>
 </body>
@@ -105,6 +190,16 @@ h1{font-size:clamp(26px,4vw,38px);margin:32px 0 8px;line-height:1.2}.sub{color:v
 .btn{margin-top:auto;display:inline-block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:8px}
 .btn:hover{filter:brightness(.92)}
 footer{color:var(--muted);font-size:13px;padding-bottom:40px}
+a.logo{text-decoration:none}
+.guides{margin:24px 0 8px}.guides h2{font-size:22px;margin:0 0 10px}.guides ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.guides li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.guides li a{font-weight:700;color:var(--ink)}.guides li span{font-size:14px;color:var(--muted)}
+.article{max-width:860px}.article h2{font-size:24px;margin:32px 0 10px}.crumb{font-size:14px;color:var(--muted);margin:20px 0 0}.crumb a{color:var(--muted)}
+.tips li{margin:6px 0}.pick h3{font-size:20px;margin:28px 0 10px}
+.pickrow{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:20px;align-items:start}
+.why h4{margin:0 0 6px;font-size:15px;color:var(--accent)}.why p{margin:0}
+.outro{margin-top:28px;font-weight:600}.method{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
+@media(max-width:640px){.pickrow{grid-template-columns:1fr}}
 `;
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -115,6 +210,13 @@ for (const lang of LANGS) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), page(lang));
 }
+const guideUrls = [];
+for (const a of articles) for (const lang of LANGS) {
+  const dir = path.join(lang === 'en' ? OUT : path.join(OUT, lang), 'guides', a.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), guidePage(a, lang));
+  guideUrls.push([guideUrl(lang, a.slug), a.updated || a.date]);
+}
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
-fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${LANGS.map(l => `  <url><loc>${urlFor(l)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${LANGS.map(l => `  <url><loc>${urlFor(l)}</loc><lastmod>${today}</lastmod></url>`).concat(guideUrls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`)).join('\n')}\n</urlset>\n`);
 console.log(`Built ${LANGS.length} pages, ${products.length} products -> ${OUT}`);
