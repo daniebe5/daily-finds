@@ -1,5 +1,149 @@
 [
   {
+    "id": "baseus-ep10-nc-earbuds",
+    "link": "https://s.click.aliexpress.com/e/_c4lSizsv",
+    "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sb1f733c686cb4e368d059a9d7a31f92en.png",
+    "cat": "tech",
+    "rating": "4.8",
+    "sold": "3000+",
+    "price_ils": "89.16",
+    "coupon": "",
+    "t": {
+      "en": [
+        "Baseus Bass EP10 NC wireless earbuds (ANC -43dB)",
+        "Active noise cancelling, Bluetooth 6.0 and 4 mics for clear calls."
+      ],
+      "he": [
+        "אוזניות אלחוטיות Baseus Bass EP10 NC‏ (ANC ‎-43dB)",
+        "סינון רעשים אקטיבי, Bluetooth 6.0 ו-4 מיקרופונים לשיחות ברורות."
+      ],
+      "pt": [
+        "Fones sem fio Baseus Bass EP10 NC (ANC -43dB)",
+        "Cancelamento ativo de ruído, Bluetooth 6.0 e 4 microfones para chamadas nítidas."
+      ],
+      "es": [
+        "Auriculares inalámbricos Baseus Bass EP10 NC (ANC -43dB)",
+        "Cancelación activa de ruido, Bluetooth 6.0 y 4 micrófonos para llamadas claras."
+      ],
+      "pl": [
+        "Słuchawki bezprzewodowe Baseus Bass EP10 NC (ANC -43dB)",
+        "Aktywna redukcja szumów, Bluetooth 6.0 i 4 mikrofony do wyraźnych rozmów."
+      ],
+      "fr": [
+        "Écouteurs sans fil Baseus Bass EP10 NC (ANC -43 dB)",
+        "Réduction active du bruit, Bluetooth 6.0 et 4 micros pour des appels clairs."
+      ]
+    }
+  },
+  {
+    "id": "inkbird-sous-vide-eu-wifi",
+    "link": "https://s.click.aliexpress.com/e/_c4bwF1bX",
+    "img": "https://ae-pic-a1.aliexpress-media.com/kf/S7300e518a9214a9295cdc12058c7fc32O.jpg",
+    "cat": "home",
+    "rating": "5.0",
+    "sold": "164",
+    "price_ils": "252.78",
+    "coupon": "",
+    "t": {
+      "en": [
+        "INKBIRD Wi-Fi sous vide cooker 1000W (EU plug)",
+        "Precise low-temperature cooking controlled from your phone."
+      ],
+      "he": [
+        "סו-ויד INKBIRD עם Wi-Fi‏ 1000W (תקע אירופאי)",
+        "בישול מדויק בטמפרטורה נמוכה בשליטה מהטלפון."
+      ],
+      "pt": [
+        "Sous vide INKBIRD Wi-Fi 1000W (tomada UE)",
+        "Cozimento preciso a baixa temperatura controlado pelo celular."
+      ],
+      "es": [
+        "Sous vide INKBIRD Wi-Fi 1000W (enchufe UE)",
+        "Cocción precisa a baja temperatura controlada desde el móvil."
+      ],
+      "pl": [
+        "Cyrkulator sous vide INKBIRD Wi-Fi 1000W (wtyczka EU)",
+        "Precyzyjne gotowanie w niskiej temperaturze sterowane z telefonu."
+      ],
+      "fr": [
+        "Cuiseur sous vide INKBIRD Wi-Fi 1000 W (prise UE)",
+        "Cuisson basse température précise, pilotée depuis le smartphone."
+      ]
+    }
+  },
+  {
+    "id": "inkbird-isv200w-sous-vide",
+    "link": "https://s.click.aliexpress.com/e/_c4cr96qZ",
+    "img": "https://ae-pic-a1.aliexpress-media.com/kf/S19a3fffd7880418b80d4568bcd25fc08n.jpg",
+    "cat": "home",
+    "rating": "4.8",
+    "sold": "330",
+    "price_ils": "304.06",
+    "coupon": "",
+    "t": {
+      "en": [
+        "INKBIRD ISV-200W Wi-Fi sous vide precision cooker",
+        "Immersion circulator with stainless steel components."
+      ],
+      "he": [
+        "סו-ויד INKBIRD ISV-200W עם Wi-Fi",
+        "מחמם טבילה עם רכיבי נירוסטה."
+      ],
+      "pt": [
+        "Sous vide INKBIRD ISV-200W Wi-Fi",
+        "Circulador de imersão com componentes em aço inoxidável."
+      ],
+      "es": [
+        "Sous vide INKBIRD ISV-200W Wi-Fi",
+        "Circulador de inmersión con componentes de acero inoxidable."
+      ],
+      "pl": [
+        "Cyrkulator sous vide INKBIRD ISV-200W Wi-Fi",
+        "Cyrkulator zanurzeniowy z elementami ze stali nierdzewnej."
+      ],
+      "fr": [
+        "Thermoplongeur sous vide INKBIRD ISV-200W Wi-Fi",
+        "Circulateur à immersion avec composants en acier inoxydable."
+      ]
+    }
+  },
+  {
+    "id": "vb801-baby-monitor-pan-tilt",
+    "link": "https://s.click.aliexpress.com/e/_c3xRHSOv",
+    "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sf31ed5f099d94ea384f244f74bc512b7m.jpg",
+    "cat": "home",
+    "rating": "4.9",
+    "sold": "700+",
+    "price_ils": "187.62",
+    "coupon": "",
+    "t": {
+      "en": [
+        "VB801 4.3\" video baby monitor with pan-tilt camera",
+        "Two-way audio and night vision, 2.4G wireless."
+      ],
+      "he": [
+        "מוניטור תינוק VB801‏ 4.3 אינץ' עם מצלמה מסתובבת",
+        "דיבור דו-כיווני וראיית לילה, אלחוטי 2.4G."
+      ],
+      "pt": [
+        "Babá eletrônica VB801 4,3\" com câmera giratória",
+        "Áudio bidirecional e visão noturna, sem fio 2.4G."
+      ],
+      "es": [
+        "Vigilabebés VB801 4,3\" con cámara motorizada",
+        "Audio bidireccional y visión nocturna, inalámbrico 2.4G."
+      ],
+      "pl": [
+        "Niania elektroniczna VB801 4,3\" z obrotową kamerą",
+        "Dwustronna rozmowa i noktowizor, łączność 2.4G."
+      ],
+      "fr": [
+        "Babyphone vidéo VB801 4,3\" avec caméra orientable",
+        "Audio bidirectionnel et vision nocturne, sans fil 2,4G."
+      ]
+    }
+  },
+  {
     "id": "inkbird-itc308-eu",
     "link": "https://s.click.aliexpress.com/e/_c2uRbGb3",
     "img": "https://ae-pic-a1.aliexpress-media.com/kf/S1c2bde7dc5f2464aae5cf76221f067cbm.jpg",
